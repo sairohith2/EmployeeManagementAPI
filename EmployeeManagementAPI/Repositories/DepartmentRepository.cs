@@ -27,6 +27,15 @@ namespace EmployeeManagementAPI.Repositories
                 .FirstOrDefaultAsync(d => d.Id == id);
         }
 
+        public async Task<Department?>
+        GetDepartmentWithEmployeesAsync(Guid id)
+        {
+            return await _context.Departments
+                .Include(d => d.Employees)
+                .AsNoTracking()
+                .FirstOrDefaultAsync(d => d.Id == id);
+        }
+
         public async Task<Department> AddAsync(Department department)
         {
             await _context.Departments.AddAsync(department);

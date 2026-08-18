@@ -40,6 +40,23 @@ namespace EmployeeManagementAPI.Controllers
             return Ok(department);
         }
 
+        [HttpGet("{id:guid}/employees")]
+        public async Task<IActionResult>
+    GetDepartmentWithEmployees(Guid id)
+        {
+            var department =
+                await _departmentService
+                    .GetDepartmentWithEmployeesAsync(id);
+
+            if (department == null)
+            {
+                return NotFound(
+                    "Department not found.");
+            }
+
+            return Ok(department);
+        }
+
         [HttpPost]
         public async Task<IActionResult> CreateDepartment(
             CreateDepartmentDto dto)

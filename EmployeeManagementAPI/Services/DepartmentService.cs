@@ -1,4 +1,5 @@
 ﻿using EmployeeManagementAPI.DTOs.Departments;
+using EmployeeManagementAPI.DTOs.Employees;
 using EmployeeManagementAPI.Models;
 using EmployeeManagementAPI.Repositories.Interfaces;
 using EmployeeManagementAPI.Services.Interfaces;
@@ -46,6 +47,38 @@ namespace EmployeeManagementAPI.Services
                 Id = department.Id,
                 Name = department.Name,
                 Description = department.Description
+            };
+        }
+
+        public async Task<DepartmentWithEmployeesDto?>
+    GetDepartmentWithEmployeesAsync(Guid id)
+        {
+            var department =
+                await _departmentRepository
+                    .GetDepartmentWithEmployeesAsync(id);
+
+            if (department == null)
+            {
+                return null;
+            }
+
+            return new DepartmentWithEmployeesDto
+            {
+                Id = department.Id,
+                Name = department.Name,
+                Description = department.Description,
+
+                Employees = department.Employees
+                    .Select(e => new EmployeeResponseDto
+                    {
+                        Id = e.Id,
+                        Name = e.Name,
+                        Email = e.Email,
+                        Salary = e.Salary,
+                        DepartmentId = e.DepartmentId,
+                        DepartmentName = department.Name
+                    })
+                    .ToList()
             };
         }
 

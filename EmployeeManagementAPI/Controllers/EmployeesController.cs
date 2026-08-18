@@ -41,49 +41,36 @@ namespace EmployeeManagementAPI.Controllers
         }
 
         [HttpPost]
+        [HttpPost]
         public async Task<IActionResult> CreateEmployee(
-            CreateEmployeeDto dto)
+    CreateEmployeeDto dto)
         {
-            try
-            {
-                var employee =
-                    await _employeeService.CreateAsync(dto);
+            var employee =
+                await _employeeService.CreateAsync(dto);
 
-                return CreatedAtAction(
-                    nameof(GetEmployeeById),
-                    new { id = employee.Id },
-                    employee);
-            }
-            catch (Exception ex)
-            {
-                return BadRequest(ex.Message);
-            }
+            return CreatedAtAction(
+                nameof(GetEmployeeById),
+                new { id = employee.Id },
+                employee);
         }
 
         [HttpPut("{id:guid}")]
         public async Task<IActionResult> UpdateEmployee(
-            Guid id,
-            UpdateEmployeeDto dto)
+    Guid id,
+    UpdateEmployeeDto dto)
         {
-            try
-            {
-                var updated =
-                    await _employeeService.UpdateAsync(
-                        id,
-                        dto);
+            var updated =
+                await _employeeService.UpdateAsync(
+                    id,
+                    dto);
 
-                if (!updated)
-                {
-                    return NotFound(
-                        "Employee not found.");
-                }
-
-                return NoContent();
-            }
-            catch (Exception ex)
+            if (!updated)
             {
-                return BadRequest(ex.Message);
+                return NotFound(
+                    "Employee not found.");
             }
+
+            return NoContent();
         }
 
         [HttpDelete("{id:guid}")]

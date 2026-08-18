@@ -1,4 +1,5 @@
 ﻿using EmployeeManagementAPI.DTOs.Employees;
+using EmployeeManagementAPI.Exceptions;
 using EmployeeManagementAPI.Models;
 using EmployeeManagementAPI.Repositories.Interfaces;
 using EmployeeManagementAPI.Services.Interfaces;
@@ -111,7 +112,8 @@ namespace EmployeeManagementAPI.Services
 
             if (department == null)
             {
-                throw new Exception("Department not found.");
+                throw new BadRequestException(
+    "Department not found.");
             }
 
             employee.Name = dto.Name;

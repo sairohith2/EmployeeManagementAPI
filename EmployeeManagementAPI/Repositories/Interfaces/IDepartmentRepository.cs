@@ -8,6 +8,8 @@ namespace EmployeeManagementAPI.Repositories.Interfaces
 
         Task<Department?> GetByIdAsync(Guid id);
 
+        Task<Department?> GetDepartmentWithEmployeesAsync(Guid id);
+
         Task<Department> AddAsync(Department department);
 
         Task UpdateAsync(Department department);

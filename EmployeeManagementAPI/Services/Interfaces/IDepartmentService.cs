@@ -8,6 +8,9 @@ namespace EmployeeManagementAPI.Services.Interfaces
 
         Task<DepartmentResponseDto?> GetByIdAsync(Guid id);
 
+        Task<DepartmentWithEmployeesDto?>
+            GetDepartmentWithEmployeesAsync(Guid id);
+
         Task<DepartmentResponseDto> CreateAsync(
             CreateDepartmentDto dto);
 
